@@ -1,5 +1,6 @@
 *** Settings ***
 Library                         QWeb
+Resource                        ../resources/keywords.robot
 Suite Setup                     Setup Browser
 Suite Teardown                  Close All Browsers
 Test Setup                      Open Home Page
