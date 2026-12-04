@@ -37,8 +37,8 @@ Verify register to parabank
     VerifyText         Welcome ${USERNAME}
     VerifyText         Your account was created successfully. You are now logged in.
 
-Verify clicking Forget login info 
-    [Documentation]    Check the customer lookup
+Verify customer lookup
+    [Documentation]    Verify customer exist in parabank DB via Forget login info link
     ClickText          Forgot login info?
     VerifyText         Customer Lookup
     TypeText           firstName                   ${FIRST_NAME}
