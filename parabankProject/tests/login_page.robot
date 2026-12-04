@@ -84,10 +84,10 @@ Verify filling Contact form from footer link
     Verify contact form submission                          Contact Us                  Site Map
 
 *** Keywords ***
-#Setup Browser
-#    [Documentation]             open the browser once for whole suite
-#    Open Browser                about:blank                 chrome
-#    SetConfig                   DefaultTimeout              20s
+    #Setup Browser
+    #                           [Documentation]             open the browser once for whole suite
+    #                           Open Browser                about:blank                 chrome
+    #                           SetConfig                   DefaultTimeout              20s
 
 Open Home Page
     [Documentation]             every test should start from a known state
