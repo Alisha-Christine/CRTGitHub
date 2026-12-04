@@ -5,7 +5,7 @@ Suite Teardown         Close All Browsers
 
 *** Variables ***
 ${url}                 https://parabank.parasoft.com/parabank/index.htm
-${FIRST_NAME}          Josphin
+${FIRST_NAME}          Josphine
 ${LAST_NAME}           Mate
 ${STREET}              Robert Blwd
 ${CITY}                Majestic City
