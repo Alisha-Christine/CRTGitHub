@@ -17,7 +17,7 @@ Login To Parabank
     ClickText          Log In
     VerifyText         Accounts Overview
 
-Logout From ParaBank
+Logout From Parabank
     [Documentation]    Only a logged-in user can log out
     [Tags]             Regression
     VerifyText         Accounts Overview
