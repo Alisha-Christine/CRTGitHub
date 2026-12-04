@@ -35,7 +35,7 @@ Verify clicking the icons on the header
 Verify home page navigation links return valid status codes
     [Documentation]             Check every link on the home page returns a valid HTTP status code
     Appstate                    Open Home Page
-    VerifyLinks                 log_all=True                timeout=30
+    VerifyLinks                 log_all=True                header_only=False           timeout=30
 
 
 verify login fields
