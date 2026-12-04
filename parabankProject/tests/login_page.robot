@@ -31,7 +31,13 @@ Verify clicking the icons on the header
     VerifyText                  Customer Care               timeout=5
 
     #Use `VerifyElement`- username input field, the password input field, login button are present in the DOM.
-    #Use `VerifyLinks` to check that all navigation links on the home page return valid HTTP status codes.
+
+Verify home page navigation links return valid status codes
+    [Documentation]             Check every link on the home page returns a valid HTTP status code
+    Appstate                    Open Home Page
+    VerifyLinks                 log_all=True                timeout=30
+
+
 verify login fields
     [Documentation]             Verify the customer login section is available
     VerifyText                  Customer Login              tag=h2
