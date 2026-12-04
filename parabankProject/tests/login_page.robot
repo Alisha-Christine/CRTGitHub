@@ -1,7 +1,7 @@
 *** Settings ***
 Library                         QWeb
 Resource                        ../resources/keywords.robot
-Suite Setup                     Setup Browser
+Suite Setup                     Open Browser                about:blank                 chrome
 Suite Teardown                  Close All Browsers
 Test Setup                      Open Home Page
 
@@ -50,11 +50,19 @@ verify login fields
     VerifyElement               username                    tag=input
     VerifyElement               password                    tag=input
     VerifyElement               Log In                      tag=input
-    
+
 Verify valid Login
     [Documentation]             Log in with valid credentials using the common login keyword
     Login To Parabank
 
+Verify invalid login attempt gives error
+    [Documentation]             Verify log in with incorrect credentials
+    TypeText                    username                    Qwerty@testmail.co
+    TypeSecret                  password                    Test@00
+    ClickText                   Log In                      anchor=Password
+    VerifyText                  Error!                      tag=h1
+    VerifyText                  The username and password could not be verified.
+    VerifyNoText                Accounts Overview
 
 Verify the footer elements clicks
     [Documentation]             Check the footer elements clicks
@@ -76,20 +84,19 @@ Verify filling Contact form from footer link
     Verify contact form submission                          Contact Us                  Site Map
 
 *** Keywords ***
-Setup Browser
-    [Documentation]             open the browser once for whole suite
-    Open Browser                about:blank                 chrome
-    SetConfig                   DefaultTimeout              20s
+#Setup Browser
+#    [Documentation]             open the browser once for whole suite
+#    Open Browser                about:blank                 chrome
+#    SetConfig                   DefaultTimeout              20s
 
 Open Home Page
     [Documentation]             every test should start from a known state
     GoTo                        ${url}
 
 Verify contact form submission
-    [Documentation]             Check the contact page submission by clicking from top navigation
-    [Arguments]                 ${link_text}                ${anchor}
-    #ClickText                  contact                     anchor=about
-    ClickText                   ${link_text}                anchor=${anchor}
+    [Documentation]             Check the contact page submission from header & footer via arguments
+    [Arguments]                 ${contact_text}             ${anchor}
+    ClickText                   ${contact_text}             anchor=${anchor}
     VerifyText                  Customer Care
     TypeText                    name                        Ema
     ${CUSTOMER_NAME}=           GetInputValue               name
