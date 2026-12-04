@@ -30,15 +30,9 @@ Verify clicking the icons on the header
     ClickText                   contact                     anchor=about                tag=a
     VerifyText                  Customer Care               timeout=5
 
-    # Use `VerifyText` to assert that the following labels and texts are visible on the page:
-    #                           - "Customer Login"
-    #                           - "Username"
-    #                           - "Password"
-    #                           - "Forgot login info?"
-    #                           - "Register"
-    #                           Use `VerifyElement` to confirm that the username input field, the password input field, and the login button are present in the DOM.
-    #                           Use `VerifyLinks` to check that all navigation links on the home page return valid HTTP status codes.
-verify customer login
+    #Use `VerifyElement`- username input field, the password input field, login button are present in the DOM.
+    #Use `VerifyLinks` to check that all navigation links on the home page return valid HTTP status codes.
+verify login fields
     [Documentation]             Verify the customer login section is available
     VerifyText                  Customer Login              tag=h2
     VerifyText                  Username                    anchor=Customer Login
@@ -46,6 +40,10 @@ verify customer login
     VerifyText                  Log In                      tag=input
     VerifyText                  Forgot login info?          tag=a
     VerifyText                  Register                    tag=a
+    VerifyElement               username
+    VerifyElement               password
+    VerifyElement               Log In
+
 
 Verify the footer elements clicks
     [Documentation]             Check the footer elements clicks
