@@ -46,9 +46,13 @@ verify login fields
     VerifyText                  Log In                      tag=input
     VerifyText                  Forgot login info?          tag=a
     VerifyText                  Register                    tag=a
-    VerifyElement               username
-    VerifyElement               password
-    VerifyElement               Log In
+    VerifyElement               username                    tag=input
+    VerifyElement               password                    tag=input
+    VerifyElement               Log In                      tag=input
+    
+Verify valid Login
+    [Documentation]             Log in with valid credentials using the common login keyword
+    Login To Parabank
 
 
 Verify the footer elements clicks
