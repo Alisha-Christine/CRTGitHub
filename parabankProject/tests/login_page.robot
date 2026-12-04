@@ -24,11 +24,20 @@ Verify clicking the icons on the header
     [Documentation]             Verify the right menu icons can be clicked
     Appstate                    Open Home Page
     ClickText                   home                        anchor=about                tag=a
-    VerifyText                  Welcome                     timeout=5
+    VerifyText                  Customer Login              timeout=5
     ClickText                   about                       anchor=home                 tag=a
-    VerifyText                  ParaBank is a demo site     timeout=5
+    VerifyText                  ParaSoft Demo Website       timeout=5
     ClickText                   contact                     anchor=about                tag=a
     VerifyText                  Customer Care               timeout=5
+
+# Use `VerifyText` to assert that the following labels and texts are visible on the page:
+#     - "Customer Login"
+#     - "Username"
+#     - "Password"
+#     - "Forgot login info?"
+#     - "Register"
+#     Use `VerifyElement` to confirm that the username input field, the password input field, and the login button are present in the DOM.
+#     Use `VerifyLinks` to check that all navigation links on the home page return valid HTTP status codes.
 
 
 Verify the footer elements clicks
