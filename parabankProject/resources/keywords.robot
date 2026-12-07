@@ -11,6 +11,9 @@ Login To Parabank
     [Documentation]    Common login module, puts the app in a logged-in state
     [Arguments]        ${user}=qwerty@mail.com     ${pass}=Test@1234
     GoTo               ${url}
+    ${logged_in}=      IsText             Log Out
+    Run Keyword If     ${logged_in}       ClickText          Log Out
+    Run Keyword If     ${logged_in}       GoTo               ${url}
     TypeText           username                    ${user}              anchor=Username
     Log                ${user}
     TypeSecret         password                    ${pass}              anchor=Password
