@@ -83,6 +83,12 @@ Verify valid Login
     [Documentation]             Log in with valid credentials using the common login keyword
     Login To Parabank
 
+Verify logout after login
+    [Documentation]             Log in with valid credentials, then log out and verify the login page is shown
+    [Tags]                      Regression
+    Login To Parabank
+    Logout From Parabank
+
 
 *** Keywords ***
 Open Home Page
