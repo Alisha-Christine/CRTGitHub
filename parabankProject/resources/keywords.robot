@@ -4,12 +4,15 @@ Library                QWeb
 
 *** Variables ***
 ${url}                 https://parabank.parasoft.com/parabank/index.htm
+# Same credentials the register test (register_customer_lookup.robot) creates
+${USERNAME}            josphine@mail.com
+${PASSWORD}            Test@1234
 
 
 *** Keywords ***
 Login To Parabank
-    [Documentation]    Common login module, puts the app in a logged-in state
-    [Arguments]        ${user}=qwerty@mail.com     ${pass}=Test@1234
+    [Documentation]    Common login module, puts the app in a logged-in state. Uses the credentials registered in register_customer_lookup.robot
+    [Arguments]        ${user}=${USERNAME}     ${pass}=${PASSWORD}
     GoTo               ${url}
     ${logged_in}=      IsText             Log Out
     Run Keyword If     ${logged_in}       ClickText          Log Out
