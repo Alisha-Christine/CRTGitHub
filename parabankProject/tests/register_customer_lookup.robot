@@ -33,7 +33,7 @@ Verify register to parabank
     TypeText           customer.username           ${USERNAME}
     TypeSecret         customer.password           ${PASSWORD}
     TypeSecret         repeatedPassword            ${PASSWORD}
-    ClickText          Register
+    ClickText          Register                    tag=input
     VerifyText         Welcome ${USERNAME}
     VerifyText         Your account was created successfully. You are now logged in.
 
