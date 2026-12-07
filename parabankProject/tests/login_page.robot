@@ -85,11 +85,6 @@ Verify valid Login
 
 
 *** Keywords ***
-    #Setup Browser
-    #                           [Documentation]             open the browser once for whole suite
-    #                           Open Browser                about:blank                 chrome
-    #                           SetConfig                   DefaultTimeout              20s
-
 Open Home Page
     [Documentation]             every test should start from a known state
     GoTo                        ${url}
