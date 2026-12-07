@@ -31,3 +31,17 @@ Home
     Run Keyword If     ${logged_in}                ClickText            Accounts Overview    tag=a
     ...                ELSE                        Login To Parabank
     VerifyText         Accounts Overview           tag=h1
+
+Verify contact form submission
+    [Documentation]    Check the contact page submission from header & footer via arguments
+    [Arguments]        ${contact_text}             ${anchor}
+    ClickText          ${contact_text}             anchor=${anchor}
+    VerifyText         Customer Care
+    TypeText           name                        Ema
+    ${CUSTOMER_NAME}=  GetInputValue               name
+    TypeText           email                       testmail003@mail.com
+    TypeText           phone                       9898076050
+    TypeText           message                     Hi Team, just want to know more about Parabank open account procedure.
+    ClickItem          Send to Customer Care
+    VerifyText         Thank you ${CUSTOMER_NAME}
+    VerifyText         A Customer Care Representative will be contacting you.
