@@ -86,7 +86,6 @@ Verify valid Login
 Verify logout after login
     [Documentation]             Log in with valid credentials, then log out and verify the login page is shown
     [Tags]                      Regression
-    Login To Parabank
     Logout From Parabank
 
 
