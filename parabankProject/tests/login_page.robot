@@ -38,32 +38,6 @@ Verify home page navigation links return valid status codes
     Appstate                    Open Home Page
     VerifyLinks                 log_all=True                header_only=False           timeout=30
 
-
-verify login fields
-    [Documentation]             Verify the customer login section is available
-    VerifyText                  Customer Login              tag=h2
-    VerifyText                  Username                    anchor=Customer Login
-    VerifyText                  Password                    anchor=Username
-    VerifyText                  Log In                      tag=input
-    VerifyText                  Forgot login info?          tag=a
-    VerifyText                  Register                    tag=a
-    VerifyElement               username                    tag=input
-    VerifyElement               password                    tag=input
-    VerifyElement               Log In                      tag=input
-
-Verify valid Login
-    [Documentation]             Log in with valid credentials using the common login keyword
-    Login To Parabank
-
-Verify invalid login attempt gives error
-    [Documentation]             Verify log in with incorrect credentials
-    TypeText                    username                    Qwerty@testmail.co
-    TypeSecret                  password                    Test@00
-    ClickText                   Log In                      anchor=Password
-    VerifyText                  Error!                      tag=h1
-    VerifyText                  The username and password could not be verified.
-    VerifyNoText                Accounts Overview
-
 Verify the footer elements clicks
     [Documentation]             Check the footer elements clicks
     VerifyText                  Home                        anchor=Parasoft
@@ -82,6 +56,33 @@ Verify filling Contact form from footer link
     [Documentation]             Submit the contact form using the footer Contact Us link
     ScrollTo                    Contact Us
     Verify contact form submission                          Contact Us                  Site Map
+
+verify login fields
+    [Documentation]             Verify the customer login section is available
+    VerifyText                  Customer Login              tag=h2
+    VerifyText                  Username                    anchor=Customer Login
+    VerifyText                  Password                    anchor=Username
+    VerifyText                  Log In                      tag=input
+    VerifyText                  Forgot login info?          tag=a
+    VerifyText                  Register                    tag=a
+    VerifyElement               username                    tag=input
+    VerifyElement               password                    tag=input
+    VerifyElement               Log In                      tag=input
+
+Verify invalid login attempt gives error
+    [Documentation]             Verify log in with incorrect credentials
+    Appstate                    Open Home Page
+    TypeText                    username                    Qwerty@testmail.co
+    TypeSecret                  password                    Test@00
+    ClickText                   Log In                      anchor=Password
+    VerifyText                  Error!                      tag=h1
+    VerifyText                  The username and password could not be verified.
+    VerifyNoText                Accounts Overview
+
+Verify valid Login
+    [Documentation]             Log in with valid credentials using the common login keyword
+    Login To Parabank
+
 
 *** Keywords ***
     #Setup Browser
