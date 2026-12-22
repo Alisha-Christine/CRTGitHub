@@ -26,7 +26,7 @@ contact us form submission
     VerifyText         Message:
     TypeText           message-text                ${contact_message}
     ClickText          Send message
-    VerifyText         Thanks for the message!!
+    VerifyAlertText    Thanks for the message!!
     ClickText          ok
     VerifyNoText       New message
 
