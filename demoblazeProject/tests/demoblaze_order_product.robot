@@ -105,7 +105,7 @@ Order Two Products From Data Table
     [Documentation]             Data driven order: one phone and one laptop per dataset from the OrderProducts data table.
     Appstate                    Login To demoblaze
     ClickText                   Phones
-    ClickText                   ${OrderProducts.phone}
+    ClickText                   ${OrderProducts.phone}${OrderProducts.phone}${OrderProducts.phone}${OrderProducts.laptop}
     ClickText                   Add to cart
     VerifyAlertText             Product added               timeout=10s
     CloseAlert                  accept
